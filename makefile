@@ -1,12 +1,25 @@
-compile : parser.c driver.c ast.h ast-print.c codegen.c
-	gcc -c parser.c -o parser.o
-	gcc -c driver.c -o driver.o
-	gcc -c ast-print.c -o ast-print.o
-	gcc -c codegen.c -o codegen.o
-	gcc -Wall -Werror driver.o parser.o ast-print.o codegen.o -o compile
-clean : 
-	rm -f compile
-	rm -f parser.o
-	rm -f driver.o
-	rm -f codegen.o
-	rm -f ast-print.o  
+CC = gcc
+CFLAGS = -Wall -Wextra -Werror
+
+OBJS = driver.o scanner.o parser.o ast-print.o codegen.o
+
+compile : $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -o compile
+
+driver.o : driver.c
+	$(CC) $(CFLAGS) -c driver.c -o driver.o
+
+scanner.o : scanner.c scanner.h
+	$(CC) $(CFLAGS) -c scanner.c -o scanner.o
+
+parser.o : parser.c parser.h scanner.h ast.h codegen.h
+	$(CC) $(CFLAGS) -c parser.c -o parser.o
+
+ast-print.o : ast-print.c ast.h
+	$(CC) $(CFLAGS) -c ast-print.c -o ast-print.o
+
+codegen.o : codegen.c codegen.h ast.h parser.h scanner.h
+	$(CC) $(CFLAGS) -c codegen.c -o codegen.o
+
+clean :
+	rm -f compile $(OBJS)

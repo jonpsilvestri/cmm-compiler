@@ -37,18 +37,21 @@ typedef enum {
 typedef struct ASTnode {
 	NodeType node_type;
 	struct Symbol* st_ref;
-  struct Symbol* arg_list[10];
-  int nargs;
+	struct Symbol* place;
+	char* id_name;
+	struct Symbol** arg_list;
+	int arg_cap;
+	int nargs;
 	int int_const_val;
-  struct ASTnode *child0, *child1, *child2;
-  struct ASTnode* stmt_lst_tail;
-  struct Quad* code;
-  struct Quad* tail;
+	struct ASTnode *child0, *child1, *child2;
+	struct ASTnode* stmt_lst_tail;
+	struct Quad* code;
+	struct Quad* tail;
 } ASTnode;
 
 ASTnode* make_ast_node(NodeType);
-ASTnode* make_func_ast();
-void update_arg_list();
+ASTnode* make_func_ast(void);
+void update_arg_list(void);
 
 
 

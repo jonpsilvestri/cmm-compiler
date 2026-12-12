@@ -9,7 +9,7 @@
 #include <stdio.h>
 #include <string.h>
   
-extern int parse();
+extern int parse(void);
 
 int chk_decl_flag = 0;      /* set to 1 to do semantic checking */
 int print_ast_flag = 0;     /* set to 1 to print out the AST */
@@ -26,7 +26,7 @@ int gen_3ac_flag = 0;
  */
 void parse_args(int argc, char *argv[]) {
   int i;
-  for (i = 0; i < argc; i++) {
+  for (i = 1; i < argc; i++) {
     if (argv[i][0] == '-') {
       if (strcmp(argv[i], "--chk_decl") == 0) {
 	chk_decl_flag = 1;

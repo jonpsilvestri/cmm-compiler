@@ -4,18 +4,15 @@ A compiler for C-- to MIPS32
 
 A description of the C-- Language can be found [here](CMM-LANGUAGE-SPEC.md)
 
-## PLANNED, BUT UNSUPPORTED FEATURES
-
-- MIPS generation for compound boolean expressions AND & OR (ex: x > y || y < z)
-
 ## Features
 
 - Lexical Analysis
 - Syntax Analysis
 - Semantic Checking
 - Abstract Syntax Tree Generation
-- Intermediate Code Generation
+- Intermediate Code Generation (3-Address Code)
 - Arithmetic Expression Evaluation
+- Short-Circuit Boolean Expression Evaluation (`&&` and `||`)
 - MIPS32 Assembly Code Generation
 
 ### Installation

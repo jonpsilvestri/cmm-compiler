@@ -1,47 +1,45 @@
+#ifndef __PARSER_H__
+#define __PARSER_H__
+
+#include <stdbool.h>
 #include "ast.h"
 #include "scanner.h"
 
-#ifndef __PARSER_H__
-#define __PARSER_H__
- 
-int parse();
-void prog();
-ASTnode* func_defn();
-void type();
-void match(Token);
-void ERRMSG();
-void opt_formals();
-void opt_var_decls();
-ASTnode* opt_stmt_list();
-ASTnode* opt_expr_list();
-ASTnode* fn_call();
-ASTnode* stmt();
-void var_decl();
-void id_list();
-void formals();
-ASTnode* arith_exp();
-ASTnode* bool_exp();
-ASTnode* expr_list();
-ASTnode* assg_stmt();
-ASTnode* return_stmt();
-ASTnode* while_stmt();
-ASTnode* if_stmt();
-ASTnode* relop();
-ASTnode* logical_op();
-ASTnode* arith_exp_rest();
-ASTnode* expr1();
-ASTnode* expr1_rest();
-ASTnode* expr2();
-ASTnode* expr3();
-ASTnode* bool1();
+int parse(void);
+void prog(void);
+ASTnode* func_defn(void);
+void type(void);
+void match(int);
+void ERRMSG(void);
+void opt_formals(void);
+void opt_var_decls(void);
+ASTnode* opt_stmt_list(void);
+ASTnode* opt_expr_list(void);
+ASTnode* fn_call(void);
+ASTnode* stmt(void);
+void var_decl(void);
+void id_list(void);
+void formals(void);
+ASTnode* arith_exp(void);
+ASTnode* bool_exp(void);
+ASTnode* expr_list(void);
+ASTnode* assg_stmt(void);
+ASTnode* return_stmt(void);
+ASTnode* while_stmt(void);
+ASTnode* if_stmt(void);
+ASTnode* relop(void);
+ASTnode* logical_op(void);
+ASTnode* arith_exp_rest(ASTnode*);
+ASTnode* expr1(void);
+ASTnode* expr1_rest(ASTnode*);
+ASTnode* expr2(void);
+ASTnode* expr3(void);
+ASTnode* bool1(void);
 ASTnode* bool_exp_rest(ASTnode*);
 ASTnode* bool1_rest(ASTnode*);
-ASTnode* term();
+ASTnode* term(void);
 
-
-void SNTXERR();
-
-
+void SNTXERR(void);
 
 typedef struct SymbolTable {
 	struct SymbolTable* prev_scope;
@@ -58,14 +56,13 @@ typedef struct Symbol {
 } Symbol;
 
 void add_symbol(char*, bool);
+Symbol* add_temp_symbol(const char*);
 int check_local_scope(char*, bool);
 int check_global_scope(char*, bool);
-void push_symbol_table();
-void pop_symbol_table();
-void update_arg_num();
+void push_symbol_table(void);
+void pop_symbol_table(void);
+void update_arg_num(void);
 void check_arg_num(ASTnode*, char*);
 int get_num_args(Symbol*);
-
-
 
 #endif  /* __PARSER_H__ */

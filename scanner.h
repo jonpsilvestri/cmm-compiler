@@ -1,9 +1,9 @@
-/* 
+/*
  * File: scanner.h
  * Author: Jonathan Silvestri
  * Purpose: Lists tokens and their values for use in the CSC 453 project
  */
-  
+
 #ifndef __SCANNER_H__
 #define __SCANNER_H__
 
@@ -20,28 +20,33 @@ typedef enum {
   LBRACE    /* '{' : Left curly brace */,
   RBRACE    /* '}' : Right curly brace */,
   COMMA     /* ',' : Comma */,
-  SEMI      /*	;  : Semicolon */,
-  kwINT     /*	int */,
-  kwIF      /*	if */,
-  kwELSE    /*	else */,
-  kwWHILE   /*	while */,
-  kwRETURN  /*	return */,
-  opASSG    /*	= : Assignment */,
-  opADD     /*	+ : addition */,
-  opSUB     /*	– : subtraction */,
-  opMUL     /*	* : multiplication */,
-  opDIV     /*	/ : division */,
-  opEQ      /*	== : Op: equals */,
-  opNE      /*	!= : op: not-equals */,
-  opGT      /*	>  : Op: greater-than */,
-  opGE      /*	>= : Op: greater-or-equal */,
-  opLT      /*	<  : Op: less-than */,
-  opLE      /*	<= : Op: less-or-equal */,
-  opAND     /*	&& : Op: logical-and */,
-  opOR      /*	|| : Op: logical-or */,
-  opNOT     /* ! : Op: logical-not */
+  SEMI      /* ;  : Semicolon */,
+  kwINT     /* int */,
+  kwIF      /* if */,
+  kwELSE    /* else */,
+  kwWHILE   /* while */,
+  kwRETURN  /* return */,
+  opASSG    /* = : Assignment */,
+  opADD     /* + : addition */,
+  opSUB     /* - : subtraction */,
+  opMUL     /* * : multiplication */,
+  opDIV     /* / : division */,
+  opEQ      /* == : Op: equals */,
+  opNE      /* != : Op: not-equals */,
+  opGT      /* >  : Op: greater-than */,
+  opGE      /* >= : Op: greater-or-equal */,
+  opLT      /* <  : Op: less-than */,
+  opLE      /* <= : Op: less-or-equal */,
+  opAND     /* && : Op: logical-and */,
+  opOR      /* || : Op: logical-or */,
+  opNOT     /* !  : Op: logical-not */
 } Token;
 
-extern void print_token(Token, char*);
+extern int line_number;
+extern char *lexeme;
+
+extern int get_token(void);
+extern char *cmm_strdup(const char *s);
+extern void print_token(Token, char *);
 
 #endif  /* __SCANNER_H__ */
